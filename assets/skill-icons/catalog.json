@@ -1,0 +1,307 @@
+{
+  "version": 1,
+  "market_snapshot": {
+    "updated_at": "2026-05-31",
+    "server": null,
+    "source": "user-provided"
+  },
+  "skills": [
+    {
+      "name": "高级必杀",
+      "group": "physical",
+      "combat_weight": 12,
+      "book_price_gold": 140000,
+      "template_status": "bound"
+    },
+    {
+      "name": "高级连击",
+      "group": "physical",
+      "combat_weight": 10,
+      "book_price_gold": 165000,
+      "template_status": "bound"
+    },
+    {
+      "name": "高级强力",
+      "group": "physical",
+      "combat_weight": 7,
+      "book_price_gold": 85000,
+      "template_status": "bound"
+    },
+    {
+      "name": "高级突进",
+      "group": "physical",
+      "combat_weight": 8,
+      "book_price_gold": 22000,
+      "template_status": "bound"
+    },
+    {
+      "name": "高级偷袭",
+      "group": "physical",
+      "combat_weight": 10,
+      "book_price_gold": 120000,
+      "template_status": "bound"
+    },
+    {
+      "name": "高级吸血",
+      "group": "physical",
+      "combat_weight": 5,
+      "book_price_gold": 28000,
+      "template_status": "bound"
+    },
+    {
+      "name": "高级跃进",
+      "group": "physical",
+      "combat_weight": 5,
+      "book_price_gold": 8000,
+      "template_status": "bound"
+    },
+    {
+      "name": "高级先发",
+      "group": "physical",
+      "combat_weight": 4,
+      "book_price_gold": 13000,
+      "template_status": "bound"
+    },
+    {
+      "name": "高级法术暴击",
+      "group": "spell",
+      "combat_weight": 9,
+      "book_price_gold": 380000,
+      "template_status": "bound"
+    },
+    {
+      "name": "高级法术连击",
+      "group": "spell",
+      "combat_weight": 11,
+      "book_price_gold": 250000,
+      "template_status": "bound"
+    },
+    {
+      "name": "高级法术波动",
+      "group": "spell",
+      "combat_weight": 6,
+      "book_price_gold": 50000,
+      "template_status": "pending"
+    },
+    {
+      "name": "高级魔之心",
+      "group": "spell",
+      "combat_weight": 12,
+      "book_price_gold": 230000,
+      "template_status": "bound"
+    },
+    {
+      "name": "高级会心",
+      "group": "spell",
+      "combat_weight": 7,
+      "book_price_gold": 80000,
+      "template_status": "bound"
+    },
+    {
+      "name": "高级法术跃进",
+      "group": "spell",
+      "combat_weight": 5,
+      "book_price_gold": 10000,
+      "template_status": "pending"
+    },
+    {
+      "name": "高级冥想",
+      "group": "survival",
+      "combat_weight": 4,
+      "book_price_gold": 8000,
+      "template_status": "pending"
+    },
+    {
+      "name": "高级再生",
+      "group": "survival",
+      "combat_weight": 5,
+      "book_price_gold": 8000,
+      "template_status": "bound"
+    },
+    {
+      "name": "高级神佑复生",
+      "group": "survival",
+      "combat_weight": 12,
+      "book_price_gold": 480000,
+      "template_status": "bound"
+    },
+    {
+      "name": "高级招架",
+      "group": "survival",
+      "combat_weight": 5,
+      "book_price_gold": 36000,
+      "template_status": "bound"
+    },
+    {
+      "name": "高级反震",
+      "group": "survival",
+      "combat_weight": 7,
+      "book_price_gold": 40000,
+      "template_status": "bound"
+    },
+    {
+      "name": "高级神迹",
+      "group": "survival",
+      "combat_weight": 5,
+      "book_price_gold": 10000,
+      "template_status": "bound"
+    },
+    {
+      "name": "高级反击",
+      "group": "survival",
+      "combat_weight": 4,
+      "book_price_gold": 10000,
+      "template_status": "bound"
+    },
+    {
+      "name": "高级敏捷",
+      "group": "survival",
+      "combat_weight": 6,
+      "book_price_gold": 90000,
+      "template_status": "bound"
+    },
+    {
+      "name": "高级防御",
+      "group": "survival",
+      "combat_weight": 5,
+      "book_price_gold": 30000,
+      "template_status": "bound"
+    },
+    {
+      "name": "高级固法",
+      "aliases": [
+        "高级固发"
+      ],
+      "group": "survival",
+      "combat_weight": 5,
+      "book_price_gold": 20000,
+      "template_status": "bound"
+    },
+    {
+      "name": "高级雷属性吸收",
+      "group": "survival",
+      "combat_weight": 4,
+      "book_price_gold": 9000,
+      "template_status": "bound"
+    },
+    {
+      "name": "高级土属性吸收",
+      "group": "survival",
+      "combat_weight": 4,
+      "book_price_gold": 10000,
+      "template_status": "bound"
+    },
+    {
+      "name": "高级水属性吸收",
+      "group": "survival",
+      "combat_weight": 4,
+      "book_price_gold": 17000,
+      "template_status": "bound"
+    },
+    {
+      "name": "高级火属性吸收",
+      "group": "survival",
+      "combat_weight": 4,
+      "book_price_gold": 11000,
+      "template_status": "bound"
+    },
+    {
+      "name": "高级鬼魂",
+      "group": "survival",
+      "combat_weight": 8,
+      "book_price_gold": 85000,
+      "template_status": "bound"
+    },
+    {
+      "name": "高级永恒",
+      "group": "survival",
+      "combat_weight": 3,
+      "book_price_gold": 8000,
+      "template_status": "pending"
+    },
+    {
+      "name": "高级精神集中",
+      "group": "survival",
+      "combat_weight": 5,
+      "book_price_gold": 14000,
+      "template_status": "pending"
+    },
+    {
+      "name": "高级隐身",
+      "group": "survival",
+      "combat_weight": 8,
+      "book_price_gold": 155000,
+      "template_status": "bound"
+    },
+    {
+      "name": "高级强壮",
+      "group": "survival",
+      "combat_weight": 9,
+      "book_price_gold": 350000,
+      "template_status": "bound"
+    },
+    {
+      "name": "高级法术招架",
+      "group": "survival",
+      "combat_weight": 5,
+      "book_price_gold": 40000,
+      "template_status": "pending"
+    },
+    {
+      "name": "高级幸运",
+      "group": "survival",
+      "combat_weight": 5,
+      "book_price_gold": null,
+      "template_status": "pending"
+    },
+    {
+      "name": "高级感知",
+      "group": "utility",
+      "combat_weight": 4,
+      "book_price_gold": 90000,
+      "template_status": "bound"
+    },
+    {
+      "name": "高级驱鬼",
+      "group": "utility",
+      "combat_weight": 5,
+      "book_price_gold": 50000,
+      "template_status": "bound"
+    },
+    {
+      "name": "高级协力",
+      "group": "universal-damage",
+      "combat_weight": 8,
+      "book_price_gold": 165000,
+      "template_status": "bound"
+    },
+    {
+      "name": "奔雷咒",
+      "group": "active-spell",
+      "combat_weight": 4,
+      "book_price_gold": 30000,
+      "template_status": "pending"
+    },
+    {
+      "name": "泰山压顶",
+      "group": "active-spell",
+      "combat_weight": 4,
+      "book_price_gold": 22000,
+      "template_status": "bound"
+    },
+    {
+      "name": "水漫金山",
+      "group": "active-spell",
+      "combat_weight": 4,
+      "book_price_gold": 22000,
+      "template_status": "pending"
+    },
+    {
+      "name": "地狱烈火",
+      "group": "active-spell",
+      "combat_weight": 4,
+      "book_price_gold": 28000,
+      "template_status": "pending"
+    }
+  ]
+}

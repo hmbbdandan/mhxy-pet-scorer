@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "icons": [
+    {
+      "name": "泰山压顶",
+      "variant": "skill-book-icon",
+      "file": "泰山压顶--skill-book-icon--918fdd96fe0faad7.png"
+    },
+    {
+      "name": "高级会心",
+      "variant": "skill-book-icon",
+      "file": "高级会心--skill-book-icon--1dd8d0d8864b79e7.png"
+    },
+    {
+      "name": "高级偷袭",
+      "variant": "skill-book-icon",
+      "file": "高级偷袭--skill-book-icon--f87214707b1c5174.png"
+    },
+    {
+      "name": "高级先发",
+      "variant": "skill-book-icon",
+      "file": "高级先发--skill-book-icon--b77636c6014ee6fc.png"
+    },
+    {
+      "name": "高级再生",
+      "variant": "skill-book-icon",
+      "file": "高级再生--skill-book-icon--ea74b3847984666a.png"
+    },
+    {
+      "name": "高级协力",
+      "variant": "skill-book-icon",
+      "file": "高级协力--skill-book-icon--dfc6986ef09d7401.png"
+    },
+    {
+      "name": "高级反击",
+      "variant": "skill-book-icon",
+      "file": "高级反击--skill-book-icon--72e4fc332b30fd49.png"
+    },
+    {
+      "name": "高级反震",
+      "variant": "skill-book-icon",
+      "file": "高级反震--skill-book-icon--b5b3507081294cf4.png"
+    },
+    {
+      "name": "高级吸血",
+      "variant": "skill-book-icon",
+      "file": "高级吸血--skill-book-icon--c709294bcd6744b1.png"
+    },
+    {
+      "name": "高级固法",
+      "variant": "skill-book-icon",
+      "file": "高级固法--skill-book-icon--b1926d5002ee4ee6.png"
+    },
+    {
+      "name": "高级土属性吸收",
+      "variant": "skill-book-icon",
+      "file": "高级土属性吸收--skill-book-icon--24aa24281bccb41c.png"
+    },
+    {
+      "name": "高级强力",
+      "variant": "skill-book-icon",
+      "file": "高级强力--skill-book-icon--b1fb7ea92f189ff6.png"
+    },
+    {
+      "name": "高级强壮",
+      "variant": "skill-book-icon",
+      "file": "高级强壮--skill-book-icon--ac57b40f78b6e50a.png"
+    },
+    {
+      "name": "高级必杀",
+      "variant": "skill-book-icon",
+      "file": "高级必杀--skill-book-icon--59f8bb5f2bc683ff.png"
+    },
+    {
+      "name": "高级感知",
+      "variant": "skill-book-icon",
+      "file": "高级感知--skill-book-icon--f5590a9b1ce34650.png"
+    },
+    {
+      "name": "高级招架",
+      "variant": "skill-book-icon",
+      "file": "高级招架--skill-book-icon--f776156e5a536b27.png"
+    },
+    {
+      "name": "高级敏捷",
+      "variant": "skill-book-icon",
+      "file": "高级敏捷--skill-book-icon--3eebf59b08ffb9b1.png"
+    },
+    {
+      "name": "高级水属性吸收",
+      "variant": "skill-book-icon",
+      "file": "高级水属性吸收--skill-book-icon--11964a3ebf2ae1ca.png"
+    },
+    {
+      "name": "高级法术暴击",
+      "variant": "skill-book-icon",
+      "file": "高级法术暴击--skill-book-icon--611fc497968f7568.png"
+    },
+    {
+      "name": "高级法术连击",
+      "variant": "skill-book-icon",
+      "file": "高级法术连击--skill-book-icon--9818c3eb14868a45.png"
+    },
+    {
+      "name": "高级火属性吸收",
+      "variant": "skill-book-icon",
+      "file": "高级火属性吸收--skill-book-icon--19133e45ef02bf19.png"
+    },
+    {
+      "name": "高级神佑复生",
+      "variant": "skill-book-icon",
+      "file": "高级神佑复生--skill-book-icon--357286951fd29900.png"
+    },
+    {
+      "name": "高级神迹",
+      "variant": "skill-book-icon",
+      "file": "高级神迹--skill-book-icon--14daea2b8bd6e0be.png"
+    },
+    {
+      "name": "高级突进",
+      "variant": "skill-book-icon",
+      "file": "高级突进--skill-book-icon--53abf26adb6ac9fe.png"
+    },
+    {
+      "name": "高级跃进",
+      "variant": "skill-book-icon",
+      "file": "高级跃进--skill-book-icon--712196be4ba3c95a.png"
+    },
+    {
+      "name": "高级连击",
+      "variant": "skill-book-icon",
+      "file": "高级连击--skill-book-icon--b98ebc9cf8b09138.png"
+    },
+    {
+      "name": "高级防御",
+      "variant": "skill-book-icon",
+      "file": "高级防御--skill-book-icon--8fcd919be43d8aaf.png"
+    },
+    {
+      "name": "高级隐身",
+      "variant": "skill-book-icon",
+      "file": "高级隐身--skill-book-icon--7994a04c52160f8c.png"
+    },
+    {
+      "name": "高级雷属性吸收",
+      "variant": "skill-book-icon",
+      "file": "高级雷属性吸收--skill-book-icon--f528679a504e74c7.png"
+    },
+    {
+      "name": "高级驱鬼",
+      "variant": "skill-book-icon",
+      "file": "高级驱鬼--skill-book-icon--428fec4b07778cad.png"
+    },
+    {
+      "name": "高级鬼魂",
+      "variant": "skill-book-icon",
+      "file": "高级鬼魂--skill-book-icon--1f5500bad38ad771.png"
+    },
+    {
+      "name": "高级魔之心",
+      "variant": "skill-book-icon",
+      "file": "高级魔之心--skill-book-icon--d9ffeb8131d633f3.png"
+    }
+  ]
+}

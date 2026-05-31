@@ -10,19 +10,27 @@ from __future__ import annotations
 import json
 import math
 import sys
+from pathlib import Path
 from typing import Any
 
+
+ROOT = Path(__file__).resolve().parents[1]
+SKILL_CATALOG = ROOT / "assets" / "skill-icons" / "catalog.json"
 
 PHYSICAL_SKILLS = {
     "高级必杀": 12, "必杀": 7, "高级偷袭": 10, "偷袭": 5,
     "高级连击": 10, "连击": 6, "高级强力": 7, "强力": 4,
     "高级突进": 8, "突进": 4, "高级吸血": 5, "吸血": 3,
+    "高级协力": 8, "协力": 5, "高级跃进": 5, "跃进": 3,
+    "高级先发": 4, "先发": 2,
 }
 
 SPELL_SKILLS = {
     "高级魔之心": 12, "魔之心": 7, "高级法术连击": 11, "法术连击": 6,
     "高级法术暴击": 9, "法术暴击": 6, "高级会心": 7, "会心": 4,
     "高级法术波动": 6, "法术波动": 3, "高级协力": 8, "协力": 5,
+    "高级法术跃进": 5, "法术跃进": 3,
+    "奔雷咒": 4, "泰山压顶": 4, "水漫金山": 4, "地狱烈火": 4,
 }
 
 SURVIVAL_SKILLS = {
@@ -30,7 +38,21 @@ SURVIVAL_SKILLS = {
     "高级反震": 7, "反震": 4, "高级防御": 5, "防御": 3,
     "高级固法": 5, "固法": 3, "高级幸运": 5, "幸运": 3,
     "高级隐身": 8, "隐身": 4, "高级敏捷": 6, "敏捷": 3,
-    "迟钝": 7, "高级迟钝": 10,
+    "迟钝": 7, "高级迟钝": 10, "高级冥想": 4, "冥想": 2,
+    "高级再生": 5, "再生": 3, "高级招架": 5, "招架": 3,
+    "高级神迹": 5, "神迹": 3, "高级反击": 4, "反击": 2,
+    "高级雷属性吸收": 4, "雷属性吸收": 2, "高级土属性吸收": 4, "土属性吸收": 2,
+    "高级水属性吸收": 4, "水属性吸收": 2, "高级火属性吸收": 4, "火属性吸收": 2,
+    "高级鬼魂": 8, "鬼魂": 5, "高级永恒": 3, "永恒": 2,
+    "高级精神集中": 5, "精神集中": 3, "高级法术招架": 5, "法术招架": 3,
+}
+
+UTILITY_SKILLS = {
+    "高级感知": 4, "感知": 2, "高级驱鬼": 5, "驱鬼": 3,
+}
+
+SKILL_ALIASES = {
+    "高级固发": "高级固法",
 }
 
 
@@ -51,6 +73,11 @@ def num(data: dict[str, Any], path: str, default: float | None = None) -> float 
         return float(value)
     except (TypeError, ValueError):
         return default
+
+
+def canonical_skill(skill: str) -> str:
+    value = str(skill).strip()
+    return SKILL_ALIASES.get(value, value)
 
 
 def clamp(value: float, lo: float = 0.0, hi: float = 100.0) -> float:
@@ -75,6 +102,7 @@ def weighted(parts: list[tuple[float, float]]) -> float:
 def skill_score(skills: list[str], skill_count: int, group: dict[str, int], survival: bool = False) -> float:
     base = min(skill_count, 10) * 5.5
     bonus = sum(group.get(skill, 0) for skill in skills)
+    bonus += sum(UTILITY_SKILLS.get(skill, 0) for skill in skills)
     if survival:
         bonus += sum(SURVIVAL_SKILLS.get(skill, 0) for skill in skills)
     return clamp(base + bonus)
@@ -252,12 +280,71 @@ def score_potential(data: dict[str, Any], skills: list[str], skill_count: int) -
     return round(score, 1), reasons
 
 
-def score_value(overall: float, potential: float, price: float | None, warnings: list[str]) -> float | None:
+def load_catalog_book_prices() -> dict[str, float | None]:
+    try:
+        data = json.loads(SKILL_CATALOG.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {}
+    prices: dict[str, float | None] = {}
+    for item in data.get("skills", []):
+        name = str(item.get("name", "")).strip()
+        price = item.get("book_price_gold")
+        if name:
+            prices[name] = float(price) if isinstance(price, (int, float)) and price > 0 else None
+    return prices
+
+
+def skill_book_market_metrics(data: dict[str, Any], skills: list[str], warnings: list[str]) -> dict[str, Any]:
+    prices = load_catalog_book_prices()
+    overrides = get(data, "market.skill_book_prices", {}) or {}
+    if isinstance(overrides, dict):
+        for name, price in overrides.items():
+            try:
+                value = float(price)
+            except (TypeError, ValueError):
+                continue
+            if value > 0:
+                prices[canonical_skill(str(name))] = value
+
+    skill_books = sorted({skill for skill in skills if skill in prices})
+    high_skills = [skill for skill in skill_books if skill.startswith("高级")]
+    known_prices = {skill: prices[skill] for skill in skill_books if prices.get(skill)}
+    missing_prices = [skill for skill in skill_books if skill not in known_prices]
+    total = round(sum(known_prices.values()), 1)
+    retention = num(data, "market.skill_book_value_retention", 0.35)
+    retention = clamp(retention if retention is not None else 0.35, 0.0, 1.0)
+    adjustment = round(total * retention, 1)
+    if missing_prices:
+        warnings.append("部分技能书缺少区服价格，性价比只计入已知书价。")
+    return {
+        "recognized_skill_books": skill_books,
+        "recognized_high_skills": high_skills,
+        "known_skill_book_prices": known_prices,
+        "missing_skill_book_prices": missing_prices,
+        "skill_book_price_coverage": round(len(known_prices) / len(skill_books), 3) if skill_books else 1.0,
+        "skill_book_total_gold": total,
+        "skill_book_value_retention": round(retention, 3),
+        "skill_book_adjustment_gold": adjustment,
+        "skill_book_value_score": round(norm(total, 0, 2_000_000), 1),
+    }
+
+
+def fair_price_reference(overall: float, potential: float, skill_book_adjustment: float = 0.0) -> float:
+    return 120_000 + (overall / 100.0) ** 2 * 1_200_000 + (potential / 100.0) * 250_000 + skill_book_adjustment
+
+
+def score_value(
+    overall: float,
+    potential: float,
+    price: float | None,
+    warnings: list[str],
+    skill_book_adjustment: float = 0.0,
+) -> float | None:
     if price is None or price <= 0:
         warnings.append("缺少金币价格，无法计算性价比分。")
         return None
     # Transparent v1 heuristic: estimate a relative fair-price band from score and skill potential.
-    fair_price = 120_000 + (overall / 100.0) ** 2 * 1_200_000 + (potential / 100.0) * 250_000
+    fair_price = fair_price_reference(overall, potential, skill_book_adjustment)
     value = 50.0 + (fair_price - price) / max(fair_price, 1.0) * 55.0
     return round(clamp(value), 1)
 
@@ -265,7 +352,7 @@ def score_value(overall: float, potential: float, price: float | None, warnings:
 def score(data: dict[str, Any]) -> dict[str, Any]:
     warnings: list[str] = []
     raw_skills = get(data, "skills", []) or []
-    skills = [str(s).strip() for s in raw_skills if str(s).strip()]
+    skills = [canonical_skill(str(s)) for s in raw_skills if str(s).strip()]
     skill_count = int(num(data, "skill_count", len(skills)) or len(skills))
     if skill_count == 0 and skills:
         skill_count = len(skills)
@@ -277,7 +364,9 @@ def score(data: dict[str, Any]) -> dict[str, Any]:
     potential, potential_reasons = score_potential(data, skills, skill_count)
     overall = round(clamp(combat * 0.65 + potential * 0.35), 1)
     price = num(data, "price_gold")
-    value = score_value(overall, potential, price, warnings)
+    skill_book_market = skill_book_market_metrics(data, skills, warnings)
+    fair_price = fair_price_reference(overall, potential, skill_book_market["skill_book_adjustment_gold"])
+    value = score_value(overall, potential, price, warnings, skill_book_market["skill_book_adjustment_gold"])
 
     confidence = get(data, "confidence", {}) or {}
     if confidence:
@@ -291,6 +380,8 @@ def score(data: dict[str, Any]) -> dict[str, Any]:
         "potential_score": potential,
         "overall_score": overall,
         "value_score": value,
+        "fair_price_reference_gold": round(fair_price, 1),
+        "skill_book_market": skill_book_market,
         "panel_formula_checks": panel_formula_checks(data),
         "reasons": combat_reasons + potential_reasons,
         "warnings": warnings,

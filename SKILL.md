@@ -8,11 +8,13 @@ description: Score and evaluate 梦幻西游手游 summon pets from pet detail, 
 ## Workflow
 
 1. Extract fields from the screenshot(s): price, level, game score, skill count, skills, panel stats, five attribute points, aptitude values and maxima, growth, lifespan, 元宵, 炼兽珍经, 如愿丹, and 生宵元宵 when visible.
-2. Normalize the extracted data to the schema in `references/field-schema.md`.
-3. Run `scripts/score_pet.py` with the normalized JSON whenever enough numeric fields are available. Use the script output as the scoring baseline.
-4. Explain the result in Chinese with conclusions first. Put important summary sentences in blue bold HTML:
+2. For visible skill icons, query `assets/skill-icons/` with `scripts/skill_icon_library.py`. Read `references/skill-icon-library.md` for commands. Use only matches above the configured threshold; report lower-confidence candidates for manual review.
+3. When estimating price/value, collect current server prices for recognized advanced skill books when available. Pass them as `market.skill_book_prices`; never invent missing prices.
+4. Normalize the extracted data to the schema in `references/field-schema.md`.
+5. Run `scripts/score_pet.py` with the normalized JSON whenever enough numeric fields are available. Use the script output as the scoring baseline.
+6. Explain the result in Chinese with conclusions first. Put important summary sentences in blue bold HTML:
    `<span style="color:#1677ff"><strong>...</strong></span>`.
-5. Always show a short recognition confidence section before the final evaluation. Mark fields as high/medium/low confidence and ask for corrections only for fields that materially affect the score.
+7. Always show a short recognition confidence section before the final evaluation. Mark fields as high/medium/low confidence and ask for corrections only for fields that materially affect the score.
 
 ## Output Format
 
@@ -33,6 +35,8 @@ Use this order:
 
 - Read `references/field-schema.md` when standardizing screenshot fields or combining multiple screenshots.
 - Read `references/scoring-rules.md` when explaining formulas, weights, thresholds, or why a score changed.
+- Read `references/skill-icon-library.md` when identifying skill icons or adding labeled templates.
+- Use `scripts/skill_icon_library.py` to maintain and query the local icon library instead of guessing icon names.
 - Use `scripts/score_pet.py` for deterministic scoring instead of hand-calculating repeated formulas.
 
 ## Scoring Defaults

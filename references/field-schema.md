@@ -51,6 +51,13 @@ Use this schema for normalized pet data passed to `scripts/score_pet.py`. Omit u
     "ruyuan": "0/5",
     "shengxiao_yuanxiao": "0/5"
   },
+  "market": {
+    "skill_book_prices": {
+      "高级必杀": 650000,
+      "高级连击": 480000
+    },
+    "skill_book_value_retention": 0.35
+  },
   "confidence": {
     "numeric_fields": "high",
     "skills": "medium",
@@ -64,6 +71,8 @@ Use this schema for normalized pet data passed to `scripts/score_pet.py`. Omit u
 - Missing `price_gold`: do not calculate `value_score`; output `null` and warn.
 - Missing `skills`: use only `skill_count` for skill potential; warn that skill quality is unscored.
 - Missing `purpose`: use `综合用途`.
+- Missing `market.skill_book_prices`: use the user-provided snapshot in `assets/skill-icons/catalog.json` where available. Keep other skill-book prices unknown; do not invent a server price.
+- `market.skill_book_value_retention`: defaults to `0.35`. It is the conservative retained-value ratio used when adding known advanced skill-book prices to the price/value reference.
 - Missing aptitude maxima: score aptitude by absolute range only.
 - Missing panel stats: score from aptitudes, growth, points, and skill count where possible.
 - Missing level: use no level-based formula and warn; do not guess from pet icon.

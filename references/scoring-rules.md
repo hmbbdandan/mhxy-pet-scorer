@@ -36,6 +36,8 @@ Output all scores on a 0-100 scale.
 - `potential_score`: future training value from skill count, aptitude/growth ceiling, and unused training resources.
 - `overall_score`: `combat_score × 0.65 + potential_score × 0.35`; price is excluded.
 - `value_score`: price/value reference only; omit when price is missing.
+- `skill_book_market`: recognized catalog skill books, recognized advanced skills, known server book prices, missing prices, coverage, total book cost, retained-value adjustment, and `skill_book_value_score`.
+- `fair_price_reference_gold`: transparent heuristic reference price used by `value_score`; it is not a guaranteed listing or transaction price.
 
 ## Template Emphasis
 
@@ -53,6 +55,8 @@ Spell core: `高级魔之心`, `魔之心`, `高级法术连击`, `法术连击`
 
 Survival/core utility: `高级神佑复生`, `神佑复生`, `高级强壮`, `强壮`, `高级反震`, `反震`, `高级防御`, `防御`, `高级固法`, `固法`, `高级幸运`, `幸运`, `高级隐身`, `隐身`, `高级敏捷`, `敏捷`, `迟钝`, `高级迟钝`.
 
+Universal utility: `高级感知`, `感知`. `高级协力` applies to both physical and spell pets because it can raise either physical or spell damage.
+
 ## Price Guidance
 
 `value_score` is a rough relative score. Do not claim it is a market price. Explain value as:
@@ -60,3 +64,15 @@ Survival/core utility: `高级神佑复生`, `神佑复生`, `高级强壮`, `�
 - high value: price is low for the computed strength and potential.
 - medium value: price roughly matches rule score.
 - low value: price is high unless user needs this exact role.
+
+Skill-book prices are server-market inputs. Read default values from
+`assets/skill-icons/catalog.json`, then override them with
+`market.skill_book_prices` from the normalized JSON when the user provides
+current server prices. Missing prices remain unknown.
+
+Use a conservative retained-value adjustment:
+
+- `skill_book_adjustment_gold = known_skill_book_total_gold × skill_book_value_retention`
+- default `skill_book_value_retention = 0.35`
+- add this adjustment only to `fair_price_reference_gold` and `value_score`
+- never add book prices to `combat_score`, `potential_score`, or `overall_score`
